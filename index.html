@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Math Acceleration Placement Test</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#667eea,#764ba2);
+padding:40px;
+margin:0;
+}
+
+.container{
+background:white;
+max-width:950px;
+margin:auto;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{text-align:center;}
+
+#timer{
+font-size:20px;
+font-weight:bold;
+text-align:right;
+}
+
+.progress{
+background:#ddd;
+height:20px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+.bar{
+height:20px;
+width:0%;
+background:#4CAF50;
+border-radius:10px;
+}
+
+.question{
+margin-top:18px;
+}
+
+button{
+margin-top:30px;
+padding:12px 25px;
+font-size:16px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+#result{
+margin-top:30px;
+font-size:22px;
+font-weight:bold;
+text-align:center;
+}
+
+.breakdown{
+margin-top:20px;
+font-size:16px;
+}
+
+.pass{color:green;}
+.fail{color:red;}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Math Acceleration Placement Exam</h1>
+
+<div id="timer">Time: 25:00</div>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<form id="quiz"></form>
+
+<button onclick="gradeQuiz()">Submit Exam</button>
+
+<div id="result"></div>
+
+<div class="breakdown" id="breakdown"></div>
+
+</div>
+
+<script>
+
+const questions=[
+
+{q:"-12 + 18 - 7",a:"-1",t:"Integers"},
+{q:"6 + 4 × (12 − 5)",a:"34",t:"Order of Operations"},
+{q:"3/4 + 1/2",a:"5/4",t:"Fractions"},
+{q:"5/6 − 1/3",a:"1/2",t:"Fractions"},
+{q:"3.5 × 0.4",a:"1.4",t:"Decimals"},
+{q:"Solve: x + 9 = 23",a:"14",t:"Equations"},
+{q:"Solve: 4x − 8 = 20",a:"7",t:"Equations"},
+{q:"Solve: x/5 = 7",a:"35",t:"Equations"},
+{q:"12% of 250",a:"30",t:"Percents"},
+{q:"18 is what percent of 60?",a:"30",t:"Percents"},
+{q:"Ratio 15:20 simplified",a:"3:4",t:"Ratios"},
+{q:"Area triangle base 12 height 8",a:"48",t:"Geometry"},
+{q:"Perimeter rectangle 9 and 4",a:"26",t:"Geometry"},
+{q:"7²",a:"49",t:"Exponents"},
+{q:"3³",a:"27",t:"Exponents"},
+{q:"√81",a:"9",t:"Roots"},
+{q:"Solve: 3x + 6 = 21",a:"5",t:"Equations"},
+{q:"Solve: 5x = 60",a:"12",t:"Equations"},
+{q:"Probability of red from 4R 6B",a:"2/5",t:"Probability"},
+{q:"25% of 120",a:"30",t:"Percents"},
+{q:"2(6+4)",a:"20",t:"Order of Operations"},
+{q:"15 + 3×8",a:"39",t:"Order of Operations"},
+{q:"Simplify 24/36",a:"2/3",t:"Fractions"},
+{q:"Area rectangle 11×6",a:"66",t:"Geometry"},
+{q:"Perimeter square side 9",a:"36",t:"Geometry"},
+{q:"Solve: x − 15 = 7",a:"22",t:"Equations"},
+{q:"Solve: 2x + 10 = 24",a:"7",t:"Equations"},
+{q:"30% of 90",a:"27",t:"Percents"},
+{q:"10²",a:"100",t:"Exponents"},
+{q:"√49",a:"7",t:"Roots"},
+{q:"8×7",a:"56",t:"Arithmetic"},
+{q:"144 ÷ 12",a:"12",t:"Arithmetic"},
+{q:"11 + 17",a:"28",t:"Arithmetic"},
+{q:"20 − 13",a:"7",t:"Arithmetic"},
+{q:"Solve: 6x = 48",a:"8",t:"Equations"},
+{q:"Area triangle (10×9)/2",a:"45",t:"Geometry"},
+{q:"Ratio 8:12 simplified",a:"2:3",t:"Ratios"},
+{q:"Probability blue from 3B 2R",a:"3/5",t:"Probability"},
+{q:"40% of 50",a:"20",t:"Percents"},
+{q:"9×9",a:"81",t:"Arithmetic"}
+
+];
+
+function shuffle(a){
+for(let i=a.length-1;i>0;i--){
+let j=Math.floor(Math.random()*(i+1));
+[a[i],a[j]]=[a[j],a[i]];
+}
+}
+
+shuffle(questions);
+
+const quiz=document.getElementById("quiz");
+
+questions.forEach((q,i)=>{
+
+let div=document.createElement("div");
+
+div.className="question";
+
+div.innerHTML=`${i+1}. ${q.q}<br>
+<input type="text" id="q${i}">
+`;
+
+quiz.appendChild(div);
+
+});
+
+const inputs=document.querySelectorAll("input");
+
+inputs.forEach((input,i)=>{
+
+input.addEventListener("input",()=>{
+
+let percent=((i+1)/questions.length)*100;
+
+document.getElementById("bar").style.width=percent+"%";
+
+});
+
+});
+
+function gradeQuiz(){
+
+let score=0;
+
+let topicStats={};
+
+questions.forEach((q,i)=>{
+
+let ans=document.getElementById("q"+i).value.trim();
+
+if(!topicStats[q.t]) topicStats[q.t]={correct:0,total:0};
+
+topicStats[q.t].total++;
+
+if(ans==q.a){
+score++;
+topicStats[q.t].correct++;
+}
+
+});
+
+let percent=Math.round(score/questions.length*100);
+
+let result=document.getElementById("result");
+
+if(percent>=80){
+result.innerHTML=`Score: ${score}/40 (${percent}%)<br><span class="pass">PASS 🎉</span>`;
+}else{
+result.innerHTML=`Score: ${score}/40 (${percent}%)<br><span class="fail">NOT PASSING</span>`;
+}
+
+let breakdownHTML="<h3>Topic Breakdown</h3>";
+
+for(let topic in topicStats){
+
+let t=topicStats[topic];
+
+let p=Math.round((t.correct/t.total)*100);
+
+breakdownHTML+=`${topic}: ${t.correct}/${t.total} (${p}%)<br>`;
+
+}
+
+document.getElementById("breakdown").innerHTML=breakdownHTML;
+
+}
+
+let time=1500;
+
+const timer=setInterval(()=>{
+
+let m=Math.floor(time/60);
+let s=time%60;
+
+document.getElementById("timer").innerHTML=`Time: ${m}:${s.toString().padStart(2,"0")}`;
+
+time--;
+
+if(time<0){
+
+clearInterval(timer);
+gradeQuiz();
+
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>
